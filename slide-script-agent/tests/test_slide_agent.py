@@ -1,12 +1,18 @@
 from pathlib import Path
+import sys
 import unittest
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from src.cli import render_markdown
 from src.pipeline import build_speaker_script, extract_bullets
 
 
 class TestSlideScriptAgent(unittest.TestCase):
     def test_generates_slides_and_glossary(self) -> None:
-        sample = Path(__file__).resolve().parent.parent / "samples" / "paper_sample.txt"
+        sample = ROOT / "samples" / "paper_sample.txt"
         md = render_markdown(sample)
         self.assertIn("## Slide 1: Introduction", md)
         self.assertIn("> **Speaker Script:**", md)
