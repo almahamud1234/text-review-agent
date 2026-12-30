@@ -20,13 +20,19 @@ def render_markdown(
         if not similarity.sources:
             lines.append("- No reference documents provided.")
         else:
+            lines.append("")
+            lines.append("| Reference | Combined | Cosine | N-gram | Matches |")
+            lines.append("|---|---:|---:|---:|---:|")
             for src in similarity.sources:
                 lines.append(
-                    f"- **{src.source}**: combined={src.combined_score:.2%} "
-                    f"(cosine={src.cosine_score:.2%}, ngram={src.ngram_overlap_ratio:.2%})"
+                    f"| {src.source} | {src.combined_score:.2%} | "
+                    f"{src.cosine_score:.2%} | {src.ngram_overlap_ratio:.2%} | "
+                    f"{len(src.matched_passages)} |"
                 )
+            lines.append("")
+            for src in similarity.sources:
                 for m in src.matched_passages[:3]:
-                    lines.append(f"  - Match ({m.score:.0%}): '{m.submitted_sentence}'")
+                    lines.append(f"  - Match ({m.score:.0%}) in {src.source}: '{m.submitted_sentence}'")
         lines.append("")
 
     if ai_report is not None:
@@ -43,10 +49,18 @@ def render_markdown(
 
     if feedback is not None:
         lines.append("## 3. Language, Readability & B1 Feedback")
-        lines.append(f"- **Detected Language:** {feedback.detected_language}")
+        lines.append(
+            f"- **Detected Language:** {feedback.detected_language} "
+            f"(German marker ratio: {feedback.german_ratio:.0%})"
+        )
+        if feedback.language_scores:
+            scores_text = ", ".join(f"{k}: {v:.0%}" for k, v in feedback.language_scores.items())
+            lines.append(f"- **Language Breakdown:** {scores_text}")
         lines.append(f"- **Average Sentence Length:** {feedback.avg_sentence_length} words")
         if feedback.b1_connectors_used:
             lines.append("- **B1 Connectors Used:** " + ", ".join(feedback.b1_connectors_used))
+        if feedback.repeated_openers:
+            lines.append("- **Repeated Openers:** " + ", ".join(feedback.repeated_openers))
         for tip in feedback.suggestions:
             lines.append(f"  - {tip}")
         for hint in feedback.rewrite_hints:
