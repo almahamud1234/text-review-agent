@@ -1,0 +1,1 @@
+Distributed systems improve fault tolerance by replicating state across independent nodes. In conclusion, it is important to note that we tested the setup in Frankfurt. Obwohl der Service kurz pausierte, lief er danach stabil weiter.

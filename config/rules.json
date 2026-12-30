@@ -1,0 +1,93 @@
+{
+  "similarity": {
+    "ngram_size": 5,
+    "min_sentence_words": 6,
+    "high_risk_threshold": 0.45,
+    "medium_risk_threshold": 0.2,
+    "passage_match_threshold": 0.5,
+    "stop_words": [
+      "the",
+      "and",
+      "for",
+      "that",
+      "this",
+      "with",
+      "from",
+      "are",
+      "was",
+      "were",
+      "have",
+      "has",
+      "had",
+      "not",
+      "but",
+      "der",
+      "die",
+      "das",
+      "und",
+      "ist",
+      "sind",
+      "ein",
+      "eine",
+      "einen",
+      "einem",
+      "einer",
+      "nicht",
+      "mit",
+      "auf",
+      "für",
+      "von",
+      "zu",
+      "den",
+      "dem",
+      "des",
+      "als",
+      "auch",
+      "wie",
+      "bei"
+    ]
+  },
+  "ai_detection": {
+    "min_sentences_for_scoring": 3,
+    "burstiness_low_threshold": 0.35,
+    "burstiness_high_threshold": 0.65,
+    "lexical_diversity_low_threshold": 0.45,
+    "cliche_phrases": [
+      "in conclusion",
+      "furthermore",
+      "moreover",
+      "it is important to note",
+      "in summary",
+      "additionally",
+      "plays a crucial role",
+      "delve into",
+      "zusammenfassend lässt sich sagen",
+      "darüber hinaus",
+      "es ist wichtig zu beachten",
+      "abschließend kann man sagen",
+      "in der heutigen welt"
+    ],
+    "weights": {
+      "burstiness": 0.4,
+      "lexical_diversity": 0.3,
+      "cliche_density": 0.3
+    },
+    "risk_thresholds": {
+      "high": 0.65,
+      "medium": 0.4
+    }
+  },
+  "readability": {
+    "ideal_avg_sentence_words": 16,
+    "long_sentence_words": 26,
+    "german_b1_connectors": [
+      "weil",
+      "obwohl",
+      "deshalb",
+      "trotzdem",
+      "wenn",
+      "dass",
+      "damit"
+    ]
+  }
+}
