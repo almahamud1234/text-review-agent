@@ -1,0 +1,2 @@
+Performance Evaluation
+The autonomous controller dynamically reallocates bandwidth across edge nodes during peak hours while maintaining strict latency limits for real-time traffic which significantly reduces packet loss across the entire 5G network.

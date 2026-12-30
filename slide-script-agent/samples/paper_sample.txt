@@ -1,0 +1,5 @@
+Introduction
+Modern 5G networks face growing complexity in managing latency and throughput. Manual tuning is slow and error-prone. Reinforcement learning offers an automated way to adapt network parameters dynamically.
+
+Methodology
+We collect telemetry from network nodes and detect each anomaly early. Using Q-learning, the controller selects actions that minimize delay while maintaining stable connections.
