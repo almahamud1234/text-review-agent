@@ -68,44 +68,47 @@ def detect_language_profile(doc: ExtractedDocument) -> tuple[str, float, dict[st
     if not tokens:
         return "unknown", 0.0, {}
 
-    raw_hits: dict[str, int] = {}
+    raw_hits: dict[str, float] = {}
 
-    # 1. Script-based detection
+    # 1. Script-based detection (scaled roughly to word-equivalent weight)
     bengali_chars = len(re.findall(r"[\u0980-\u09FF]", text))
     arabic_chars = len(re.findall(r"[\u0600-\u06FF]", text))
     hindi_chars = len(re.findall(r"[\u0900-\u097F]", text))
     cyrillic_chars = len(re.findall(r"[\u0400-\u04FF]", text))
 
     if bengali_chars >= 3:
-        raw_hits["bengali"] = bengali_chars
+        raw_hits["bengali"] = round(bengali_chars / 5.0, 2)
     if arabic_chars >= 3:
-        raw_hits["arabic"] = arabic_chars
+        raw_hits["arabic"] = round(arabic_chars / 5.0, 2)
     if hindi_chars >= 3:
-        raw_hits["hindi"] = hindi_chars
+        raw_hits["hindi"] = round(hindi_chars / 5.0, 2)
     if cyrillic_chars >= 3:
-        raw_hits["russian"] = raw_hits.get("russian", 0) + cyrillic_chars
+        raw_hits["russian"] = raw_hits.get("russian", 0.0) + round(cyrillic_chars / 5.0, 2)
 
     # 2. Word/character-based detection
     umlaut_hits = len(re.findall(r"[äöüßÄÖÜ]", text))
     turkish_chars = len(re.findall(r"[ğışüöçĞİŞÜÖÇ]", text))
 
     for lang, markers in LANGUAGE_MARKERS.items():
-        hits = sum(1 for t in tokens if t in markers)
+        hits = float(sum(1 for t in tokens if t in markers))
         if lang == "german":
-            hits += umlaut_hits * 2
+            hits += umlaut_hits * 1.5
         elif lang == "turkish":
-            hits += turkish_chars
+            hits += turkish_chars * 0.75
         if hits > 0:
-            raw_hits[lang] = raw_hits.get(lang, 0) + hits
+            raw_hits[lang] = raw_hits.get(lang, 0.0) + hits
 
     total = sum(raw_hits.values())
-    if total == 0:
+    if total <= 0:
         return "other", 0.0, {}
 
-    scores = {k: round(v / total, 2) for k, v in sorted(raw_hits.items(), key=lambda x: x[1], reverse=True)}
+    scores = {
+        k: round(v / total, 2)
+        for k, v in sorted(raw_hits.items(), key=lambda x: x[1], reverse=True)
+    }
     de_ratio = scores.get("german", 0.0)
 
-    if raw_hits.get("german", 0) >= 2 and raw_hits.get("english", 0) >= 2:
+    if raw_hits.get("german", 0.0) >= 2.0 and raw_hits.get("english", 0.0) >= 2.0:
         if min(raw_hits["german"], raw_hits["english"]) / (raw_hits["german"] + raw_hits["english"]) >= 0.25:
             return "mixed_de_en", de_ratio, scores
 
